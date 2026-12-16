@@ -1,0 +1,57 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Geist", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+}
+
+:root {
+  --bg: #f4f2ee;
+  --surface: #fbfaf7;
+  --raised: #e9e6df;
+  --ink: #141414;
+  --muted: #5c5a55;
+  --line: rgb(20 20 20 / 0.12);
+  --accent: #c2410c;
+  --on-accent: #ffffff;
+  color-scheme: light;
+}
+.dark {
+  --bg: #0f0f0f;
+  --surface: #181817;
+  --raised: #222220;
+  --ink: #f1efea;
+  --muted: #a6a39b;
+  --line: rgb(241 239 234 / 0.12);
+  --accent: #ff8a5c;
+  --on-accent: #1a0d07;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.skip:not(:focus) {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
